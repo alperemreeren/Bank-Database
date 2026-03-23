@@ -1,0 +1,127 @@
+--                                                                                                                                                                            
+--           .8.          8 8888         8 888888888o    8 8888 b.             8 8 8888888888             8 888888888o          .8.          b.             8 8 8888     ,88' 
+--          .888.         8 8888         8 8888    `88.  8 8888 888o.          8 8 8888                   8 8888    `88.       .888.         888o.          8 8 8888    ,88'  
+--         :88888.        8 8888         8 8888     `88  8 8888 Y88888o.       8 8 8888                   8 8888     `88      :88888.        Y88888o.       8 8 8888   ,88'   
+--        . `88888.       8 8888         8 8888     ,88  8 8888 .`Y888888o.    8 8 8888                   8 8888     ,88     . `88888.       .`Y888888o.    8 8 8888  ,88'    
+--       .8. `88888.      8 8888         8 8888.   ,88'  8 8888 8o. `Y888888o. 8 8 888888888888           8 8888.   ,88'    .8. `88888.      8o. `Y888888o. 8 8 8888 ,88'     
+--      .8`8. `88888.     8 8888         8 888888888P'   8 8888 8`Y8o. `Y88888o8 8 8888                   8 8888888888     .8`8. `88888.     8`Y8o. `Y88888o8 8 8888 88'      
+--     .8' `8. `88888.    8 8888         8 8888          8 8888 8   `Y8o. `Y8888 8 8888                   8 8888    `88.  .8' `8. `88888.    8   `Y8o. `Y8888 8 888888<       
+--    .8'   `8. `88888.   8 8888         8 8888          8 8888 8      `Y8o. `Y8 8 8888                   8 8888      88 .8'   `8. `88888.   8      `Y8o. `Y8 8 8888 `Y8.     
+--   .888888888. `88888.  8 8888         8 8888          8 8888 8         `Y8o.` 8 8888                   8 8888    ,88'.888888888. `88888.  8         `Y8o.` 8 8888   `Y8.   
+--  .8'       `8. `88888. 8 888888888888 8 8888          8 8888 8            `Yo 8 888888888888           8 888888888P .8'       `8. `88888. 8            `Yo 8 8888     `Y8. 
+
+--                                                                   A Banking DB Project by Alper Emre Eren
+--                                       "Enslaving you and your unborn grandkids through debts with superior interest rates since 1852 (!)"
+
+MVP Documentation
+Requirements
+Objective: The MVP (Minimum Viable Product) of the banking system aims to provide essential functionalities for managing customer accounts, transactions, and loans across multiple branches.
+
+1. Customer Management:
+
+    - Ability to create, update, and delete customer profiles.
+    - Store customer details such as name, date of birth, contact information, and email address.
+
+2. Account Management:
+
+    - Support for various account types (e.g., savings, checking, business).
+    - Track account balances and transaction histories.
+    - Allow customers to link multiple accounts to their profile.
+
+3. Branch Management:
+
+    - Maintain information about bank branches including name, address, and contact numbers.
+    - Manage employees assigned to each branch and their roles (e.g., manager, teller, security).
+
+4. Transaction Handling:
+
+    - Record transactions including deposits, withdrawals, and transfers between accounts.
+    - Ensure transactions are securely logged with timestamps and descriptions.
+
+5. Loan Services:
+
+    - Provide loan application services with details such as loan amount, type, interest rate, and repayment terms.
+    - Link loans to customer profiles and manage loan application statuses.
+
+6. Security and Access Control:
+
+    - Implement role-based access control to restrict data access based on employee roles.
+    - Ensure data integrity and confidentiality through secure database management practices.
+
+
+
+Entities and Relations
+
+  1. Entities:
+
+    - Customer: Stores information about bank customers.
+    - Account: Represents bank accounts linked to customers.
+    - Branch: Details about each bank branch, including address and contact information.
+    - Employee: Information about bank employees, including their roles and contact details.
+    - Transaction: Records financial transactions such as deposits, withdrawals, and transfers.
+    - Loan: Information related to customer loans, including amount, type, and repayment terms.
+    - Address: Physical addresses associated with customers, branches, and employees.
+    - Card: Details of cards issued to customers linked to their accounts.
+  
+  2. Relationships:
+
+    - Customer-Address: Many-to-Many relationship (CustomerAddr) linking customers to addresses.
+    - Employee-Address: Many-to-Many relationship (EmpAddr) linking employees to addresses.
+    - Customer-Account: Many-to-Many relationship (CustomerAccount) linking customers to accounts.
+    - Card-CustomerAccount: Many-to-One relationship linking cards to customer accounts.
+    - Branch-Address: One-to-One relationship linking branches to addresses.
+    - Employee-Branch: Many-to-One relationship linking employees to branches.
+    - Loan-Customer: Many-to-One relationship linking loans to customers.
+    - Transaction-Account: Many-to-One relationship linking transactions to accounts.
+
+
+
+Sample Use Cases
+
+  1. Customer Account Management:
+
+    Description: Allow a customer to view all their linked accounts and their current balances.
+    Steps:
+        1. Customer logs into the banking system.
+        2. System retrieves customer details and associated accounts.
+        3. Customer views account balances and recent transactions.
+
+  2. Transaction Processing:
+
+    Description: Process a transfer between two accounts held by the same customer.
+    Steps:
+        1. Customer selects "Transfer" option from account management menu.
+        2. Enters transfer amount and selects recipient account.
+        3. System debits the source account and credits the destination account.
+        4. Logs the transaction with appropriate descriptions and timestamps.
+
+  3. Loan Application:
+
+    Description: Allow a customer to apply for a personal loan online.
+    Steps:
+        1. Customer navigates to "Loan Application" section.
+        2. Enters loan amount, type, and desired terms.
+        3. System checks eligibility and processes the application.
+        4. Customer receives loan approval status and next steps.
+
+  4. Employee Management:
+
+    Description: View all employees in a specific branch and their roles.
+    Steps:
+        1. Branch manager accesses employee management dashboard.
+        2. Views list of employees assigned to the branch.
+        3. System displays employee details including roles and contact information.
+
+  5. Branch Performance Report:
+
+    Description: Generate a report on transactions processed by a specific branch within a month.
+    Steps:
+        1. Branch manager selects "Generate Report" option.
+        2. Specifies date range and branch location.
+        3. System calculates total transactions, average transaction amounts, and other relevant metrics.
+        4. Presents the report for review and analysis.
+
+Conclusion:
+The MVP banking system focuses on essential functionalities required to manage customer accounts, transactions, loans, and branch operations. 
+It provides a solid foundation for further expansion and enhancement based on user feedback and business needs. 
+The entities, relationships, and sample use cases outlined here serve as a starting point for development, ensuring core requirements are met effectively.
